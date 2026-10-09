@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import { siteData } from "@/data";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -18,7 +19,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${siteData.name} | Professional Services`,
+  title: `${siteData.name} | ${siteData.title}`,
   description: siteData.description,
 };
 
@@ -28,16 +29,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" dir="ltr">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-white text-gray-900`}
       >
-        <Navbar />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <FloatingButtons />
-        <Footer />
+        <LanguageProvider>
+          <Navbar />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <FloatingButtons />
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

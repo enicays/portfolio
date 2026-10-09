@@ -1,94 +1,258 @@
-import { siteData } from '@/data';
+'use client';
 
-export const metadata = {
-  title: `Contact Us | ${siteData.name}`,
-  description: `Get in touch with ${siteData.name}.`,
-};
+import { siteData } from '@/data';
+import { 
+  Mail, 
+  MapPin, 
+  Clock, 
+  ShieldCheck, 
+  Send, 
+  Sparkles, 
+  CheckCircle2 
+} from 'lucide-react';
+import GithubIcon from '@/components/GithubIcon';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Contact() {
+  const { t } = useLanguage();
+
   return (
-    <div className="py-16 bg-gray-50 min-h-screen">
+    <div className="py-16 sm:py-24 bg-gray-50/60 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">Contact Us</h1>
-          <p className="mt-4 text-xl text-gray-500 max-w-3xl mx-auto">
-            We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+        {/* 1. Header Section */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-4">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>{t.contact.badge}</span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-950 tracking-tight">
+            {t.contact.heading}
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-gray-600">
+            {t.contact.sub}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {/* Contact Information & Map */}
-          <div>
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Get in Touch</h2>
-              <div className="space-y-4 text-lg text-gray-600">
-                <p className="flex items-center">
-                  <svg className="w-6 h-6 mr-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                  {siteData.email}
-                </p>
-                <p className="flex items-center">
-                  <svg className="w-6 h-6 mr-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                  {siteData.phone}
-                </p>
-                <p className="flex items-center">
-                  <svg className="w-6 h-6 mr-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                  {siteData.address}
-                </p>
+        {/* 2. Main Grid: Left Details & Right Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Column: Direct Channels & Maps (5 cols) */}
+          <div className="lg:col-span-5 space-y-8">
+            {/* Quick Contact Cards */}
+            <div className="bg-white rounded-3xl p-8 border border-gray-200/80 shadow-xs space-y-6">
+              <h2 className="text-xl font-bold text-gray-950">
+                {t.contact.directChannels}
+              </h2>
+
+              <div className="space-y-4">
+                {/* Direct Email */}
+                <a
+                  href={`mailto:${siteData.email}`}
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-blue-50 border border-blue-200/60 hover:bg-blue-100/60 transition-colors group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                    <Mail className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-blue-800 uppercase tracking-wide">
+                      {t.contact.primaryInquiries}
+                    </div>
+                    <div className="text-sm font-semibold text-gray-950">
+                      {siteData.email}
+                    </div>
+                    <div className="text-xs text-blue-600 font-medium">
+                      {t.contact.replies24h}
+                    </div>
+                  </div>
+                </a>
+
+                {/* GitHub Profile */}
+                <a
+                  href={siteData.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-200/60 hover:bg-gray-100/60 transition-colors group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-gray-900 text-white flex items-center justify-center flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                    <GithubIcon className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-gray-500 uppercase tracking-wide">
+                      {t.contact.reposLabel}
+                    </div>
+                    <div className="text-sm font-semibold text-gray-950">
+                      github.com/enicays
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {t.contact.reposSub}
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              {/* Office Location & Hours */}
+              <div className="pt-6 border-t border-gray-100 space-y-3 text-xs text-gray-600">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <span>{t.common.address}</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Clock className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                  <span>{t.common.workingHours}</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-emerald-600 font-medium">
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                  <span>{t.common.availability}</span>
+                </div>
               </div>
             </div>
 
-            <div className="w-full h-80 bg-gray-300 rounded-lg overflow-hidden shadow-sm">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0 }} 
-                allowFullScreen={false} 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Google Maps Location"
-              ></iframe>
+            {/* Interactive Google Map Embed pointing to Boumerdes */}
+            <div className="bg-white rounded-3xl p-3 border border-gray-200/80 shadow-xs overflow-hidden">
+              <div className="w-full h-72 rounded-2xl overflow-hidden relative">
+                <iframe
+                  src="https://maps.google.com/maps?q=Boumerdes,%20Algeria&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen={false}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Boumerdes Algeria Map"
+                ></iframe>
+              </div>
+              <div className="p-3 text-center">
+                <a
+                  href="https://maps.google.com/?q=Boumerdes,+Algeria"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-800"
+                >
+                  Google Maps ({t.common.address}) &rarr;
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Send a Message</h2>
-            
-            {/* 
-              Replace the action URL with your actual Formspree or Web3Forms URL. 
-              Example Formspree: https://formspree.io/f/YOUR_FORM_ID
-              Example Web3Forms: https://api.web3forms.com/submit
-            */}
-            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="space-y-6">
-              {/* For Web3Forms, you would also need a hidden input for your access key */}
-              {/* <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" /> */}
-              
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700">Name</label>
-                <div className="mt-1">
-                  <input type="text" name="name" id="name" required className="py-3 px-4 block w-full shadow-sm focus:ring-blue-500 focus:border-blue-500 border-gray-300 rounded-md border" />
+          {/* Right Column: Comprehensive Contact Form (7 cols) */}
+          <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-12 border border-gray-200/80 shadow-sm">
+            <div className="flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">
+              <Sparkles className="w-4 h-4" />
+              <span>{t.contact.formTitle}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-950 mb-2">
+              {t.contact.heading}
+            </h2>
+            <p className="text-sm text-gray-600 mb-8">
+              {t.contact.formSub}
+            </p>
+
+            <form
+              action="https://formspree.io/f/YOUR_FORM_ID"
+              method="POST"
+              className="space-y-6"
+            >
+              {/* Name & Email Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="name" className="block text-xs font-bold text-gray-800 uppercase tracking-wide mb-2">
+                    {t.contact.nameLabel}
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder={t.contact.namePlaceholder}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-xs font-bold text-gray-800 uppercase tracking-wide mb-2">
+                    {t.contact.emailLabel}
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder={t.contact.emailPlaceholder}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                  />
                 </div>
               </div>
-              
+
+              {/* Service Required Dropdown */}
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
-                <div className="mt-1">
-                  <input type="email" name="email" id="email" required className="py-3 px-4 block w-full shadow-sm focus:ring-blue-500 focus:border-blue-500 border-gray-300 rounded-md border" />
+                <label htmlFor="service" className="block text-xs font-bold text-gray-800 uppercase tracking-wide mb-2">
+                  {t.contact.projectTypeLabel}
+                </label>
+                <select
+                  id="service"
+                  name="service"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                >
+                  {t.contact.projectTypes.map((type, i) => (
+                    <option key={i} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Budget Range Radio Buttons */}
+              <div>
+                <label className="block text-xs font-bold text-gray-800 uppercase tracking-wide mb-3">
+                  {t.contact.budgetLabel}
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {["<$500", "$500 - $1,000", "$1,000 - $2,500", "$2,500+"].map((range, idx) => (
+                    <label
+                      key={idx}
+                      className="flex items-center justify-center p-3 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 cursor-pointer hover:border-blue-600 hover:bg-blue-50/40 has-checked:border-blue-600 has-checked:bg-blue-50 has-checked:text-blue-700 transition-all text-center"
+                    >
+                      <input
+                        type="radio"
+                        name="budget"
+                        value={range}
+                        defaultChecked={idx === 1}
+                        className="sr-only"
+                      />
+                      <span>{range}</span>
+                    </label>
+                  ))}
                 </div>
               </div>
-              
+
+              {/* Message / Project Scope */}
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700">Message</label>
-                <div className="mt-1">
-                  <textarea id="message" name="message" rows={4} required className="py-3 px-4 block w-full shadow-sm focus:ring-blue-500 focus:border-blue-500 border-gray-300 rounded-md border"></textarea>
-                </div>
+                <label htmlFor="message" className="block text-xs font-bold text-gray-800 uppercase tracking-wide mb-2">
+                  {t.contact.messageLabel}
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  required
+                  placeholder={t.contact.messagePlaceholder}
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                ></textarea>
               </div>
-              
+
+              {/* Submit Button */}
               <div>
-                <button type="submit" className="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
-                  Send Message
+                <button
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-2 py-4 px-8 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 transition-all transform hover:-translate-y-0.5"
+                >
+                  <span>{t.contact.submitBtn}</span>
+                  <Send className="w-4 h-4" />
                 </button>
+              </div>
+
+              {/* Security & Direct Privacy Note */}
+              <div className="flex items-center justify-center gap-2 text-xs text-gray-500 pt-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                <span>Direct delivery to {siteData.email}</span>
               </div>
             </form>
           </div>
