@@ -4,8 +4,6 @@ export type ProjectTypeId = "showcase" | "ecommerce" | "booking" | "saas";
 
 export type TierId = "bronze" | "silver" | "gold";
 
-export type BudgetValue = "unsure" | TierId;
-
 export type ProjectId = "tbr" | "algerieposte" | "auraclinic";
 
 export interface ProjectMeta {
@@ -119,18 +117,11 @@ export interface Dictionary {
     lblName: string;
     lblEmail: string;
     lblPhone: string;
-    lblBudget: string;
     lblNotes: string;
-    placeholders: {
-      name: string;
-      email: string;
-      phone: string;
-      notes: string;
-    };
+    notesPlaceholder: string;
     errNameText: string;
     errEmailText: string;
     validationErrorAnnouncement: string;
-    budgetOptions: Record<BudgetValue, string>;
     btnSubmit: string;
     formFootnote: string;
     confTitle: string;
@@ -139,7 +130,6 @@ export interface Dictionary {
     confReset: string;
     recapLabels: {
       project: string;
-      budget: string;
       contact: string;
     };
     whatsappRecapIntro: string;
@@ -271,23 +261,12 @@ export const dictionaries: Record<Language, Dictionary> = {
       lblName: "Your Name *",
       lblEmail: "Email Address *",
       lblPhone: "WhatsApp / Phone (Optional)",
-      lblBudget: "Estimated Budget (Optional)",
       lblNotes: "Project Details & Notes",
-      placeholders: {
-        name: "Karim Benali",
-        email: "contact@atelierbenali.dz",
-        phone: "+213 550 00 00 00",
-        notes: "Briefly describe your goals, timeline, or reference sites...",
-      },
+      notesPlaceholder:
+        "Briefly describe your goals, timeline, or reference sites...",
       errNameText: "Please enter your name.",
       errEmailText: "Please enter a valid email address.",
       validationErrorAnnouncement: "Please fix the highlighted errors.",
-      budgetOptions: {
-        unsure: "Not sure yet",
-        bronze: "Bronze · $350",
-        silver: "Silver · Starting at $750",
-        gold: "Gold · Custom Quote",
-      },
       btnSubmit: "Request Free Quote →",
       formFootnote: "Free evaluation · No commitment · Replies in <24 hours",
       confTitle: "Quote request received.",
@@ -297,7 +276,6 @@ export const dictionaries: Record<Language, Dictionary> = {
       confReset: "Start another quote",
       recapLabels: {
         project: "Project:",
-        budget: "Budget:",
         contact: "Contact:",
       },
       whatsappRecapIntro: "Hello codillylab, I just submitted a quote request.",
@@ -512,23 +490,12 @@ export const dictionaries: Record<Language, Dictionary> = {
       lblName: "Votre nom *",
       lblEmail: "Adresse email *",
       lblPhone: "WhatsApp / Téléphone (Optionnel)",
-      lblBudget: "Budget estimé (Optionnel)",
       lblNotes: "Détails du projet",
-      placeholders: {
-        name: "Karim Benali",
-        email: "contact@atelierbenali.dz",
-        phone: "+213 550 00 00 00",
-        notes: "Décrivez brièvement vos objectifs, vos délais ou des sites de référence...",
-      },
+      notesPlaceholder:
+        "Décrivez brièvement vos objectifs, vos délais ou des sites de référence...",
       errNameText: "Veuillez saisir votre nom.",
       errEmailText: "Veuillez saisir une adresse email valide.",
       validationErrorAnnouncement: "Veuillez corriger les erreurs signalées.",
-      budgetOptions: {
-        unsure: "Pas encore défini",
-        bronze: "Bronze · 30\u00A0000\u00A0DA",
-        silver: "Silver · À partir de 49\u00A0999\u00A0DA",
-        gold: "Gold · Sur devis",
-      },
       btnSubmit: "Demander mon devis gratuit →",
       formFootnote: "Évaluation gratuite · Sans engagement · Réponse en <24h",
       confTitle: "Demande de devis reçue.",
@@ -538,7 +505,6 @@ export const dictionaries: Record<Language, Dictionary> = {
       confReset: "Nouvelle demande",
       recapLabels: {
         project: "Projet :",
-        budget: "Budget :",
         contact: "Contact :",
       },
       whatsappRecapIntro: "Bonjour codillylab, je viens d'envoyer une demande de devis.",

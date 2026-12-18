@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
-  BudgetValue,
   PROJECT_TYPE_IDS,
   ProjectTypeId,
   TierId,
@@ -13,8 +12,6 @@ import { buildWhatsAppUrl } from "@/lib/site";
 interface QuoteWizardProps {
   projectType: ProjectTypeId;
   onProjectTypeChange: (value: ProjectTypeId) => void;
-  budget: BudgetValue;
-  onBudgetChange: (value: BudgetValue) => void;
   selectedTier: TierId | null;
   onDismissTier: () => void;
   handoffSeq: number;
@@ -22,7 +19,6 @@ interface QuoteWizardProps {
 
 interface SubmittedSnapshot {
   projectType: ProjectTypeId;
-  budget: BudgetValue;
   name: string;
   email: string;
 }
@@ -32,8 +28,6 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function QuoteWizard({
   projectType,
   onProjectTypeChange,
-  budget,
-  onBudgetChange,
   selectedTier,
   onDismissTier,
   handoffSeq,
@@ -132,7 +126,6 @@ export default function QuoteWizard({
       setIsSubmitting(false);
       setSubmittedSnapshot({
         projectType,
-        budget,
         name: cleanName,
         email: cleanEmail,
       });
@@ -162,9 +155,6 @@ export default function QuoteWizard({
           t.quote.whatsappRecapIntro,
           `${t.quote.recapLabels.project} ${
             t.quote.projectTypes[submittedSnapshot.projectType].title
-          }`,
-          `${t.quote.recapLabels.budget} ${
-            t.quote.budgetOptions[submittedSnapshot.budget]
           }`,
           `${t.quote.recapLabels.contact} ${submittedSnapshot.name} (${submittedSnapshot.email})`,
         ].join("\n")
@@ -302,7 +292,6 @@ export default function QuoteWizard({
                       className={`field-input ${
                         errors.name ? "has-error" : ""
                       }`}
-                      placeholder={t.quote.placeholders.name}
                       autoComplete="name"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? "errName" : undefined}
@@ -341,7 +330,6 @@ export default function QuoteWizard({
                       className={`field-input ${
                         errors.email ? "has-error" : ""
                       }`}
-                      placeholder={t.quote.placeholders.email}
                       autoComplete="email"
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? "errEmail" : undefined}
@@ -359,55 +347,23 @@ export default function QuoteWizard({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label
-                      htmlFor="clientPhone"
-                      className="block text-xs font-medium text-[#EDF1EB] mb-1.5"
-                    >
-                      {t.quote.lblPhone}
-                    </label>
-                    <input
-                      type="tel"
-                      id="clientPhone"
-                      name="phone"
-                      inputMode="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="field-input"
-                      placeholder={t.quote.placeholders.phone}
-                      autoComplete="tel"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="clientBudget"
-                      className="block text-xs font-medium text-[#EDF1EB] mb-1.5"
-                    >
-                      {t.quote.lblBudget}
-                    </label>
-                    <select
-                      id="clientBudget"
-                      name="budget"
-                      value={budget}
-                      onChange={(e) =>
-                        onBudgetChange(e.target.value as BudgetValue)
-                      }
-                      className="field-select"
-                    >
-                      <option value="unsure">
-                        {t.quote.budgetOptions.unsure}
-                      </option>
-                      <option value="bronze">
-                        {t.quote.budgetOptions.bronze}
-                      </option>
-                      <option value="silver">
-                        {t.quote.budgetOptions.silver}
-                      </option>
-                      <option value="gold">{t.quote.budgetOptions.gold}</option>
-                    </select>
-                  </div>
+                <div>
+                  <label
+                    htmlFor="clientPhone"
+                    className="block text-xs font-medium text-[#EDF1EB] mb-1.5"
+                  >
+                    {t.quote.lblPhone}
+                  </label>
+                  <input
+                    type="tel"
+                    id="clientPhone"
+                    name="phone"
+                    inputMode="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="field-input"
+                    autoComplete="tel"
+                  />
                 </div>
 
                 <div>
@@ -424,7 +380,7 @@ export default function QuoteWizard({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     className="field-textarea"
-                    placeholder={t.quote.placeholders.notes}
+                    placeholder={t.quote.notesPlaceholder}
                   />
                 </div>
 
@@ -476,12 +432,6 @@ export default function QuoteWizard({
                   {t.quote.recapLabels.project}
                 </span>{" "}
                 {t.quote.projectTypes[submittedSnapshot.projectType].title}
-              </div>
-              <div>
-                <span className="text-[#EDF1EB]">
-                  {t.quote.recapLabels.budget}
-                </span>{" "}
-                {t.quote.budgetOptions[submittedSnapshot.budget]}
               </div>
               <div>
                 <span className="text-[#EDF1EB]">
