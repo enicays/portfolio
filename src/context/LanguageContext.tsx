@@ -1,49 +1,61 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Language, TranslationData, translations } from '@/translations/translations';
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { Language, Dictionary, dictionaries } from "@/i18n/dictionary";
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: TranslationData;
+  t: Dictionary;
 }
 
+const STORAGE_KEY = "codillylab_lang";
+
 const LanguageContext = createContext<LanguageContextType>({
-  language: 'en',
+  language: "en",
   setLanguage: () => {},
-  t: translations.en,
+  t: dictionaries.en,
 });
 
-export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
-  const [language, setLanguageState] = useState<Language>('en');
+export const LanguageProvider = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+  const [language, setLanguageState] = useState<Language>("en");
 
   useEffect(() => {
-    // Keep layout strictly LTR even when Arabic is selected
-    // As explicitly requested: "when changing to arab don't flip the page"
-    document.documentElement.setAttribute('dir', 'ltr');
+    document.documentElement.setAttribute("dir", "ltr");
 
-    const saved = localStorage.getItem('vtirne_portfolio_lang');
-    if (saved === 'en' || saved === 'fr' || saved === 'ar') {
-      setLanguageState(saved);
-      document.documentElement.setAttribute('lang', saved);
-    } else {
-      document.documentElement.setAttribute('lang', 'en');
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === "en" || saved === "fr") {
+        setLanguageState(saved);
+        document.documentElement.setAttribute("lang", saved);
+        return;
+      }
+    } catch {
+      // Ignore storage access errors in sandboxed iframes
     }
+
+    document.documentElement.setAttribute("lang", "en");
   }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem('vtirne_portfolio_lang', lang);
-    document.documentElement.setAttribute('lang', lang);
-    // Guarantee dir remains strictly LTR regardless of language
-    document.documentElement.setAttribute('dir', 'ltr');
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage access errors in sandboxed iframes
+    }
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("dir", "ltr");
   };
 
-  const t = translations[language];
-
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider
+      value={{ language, setLanguage, t: dictionaries[language] }}
+    >
       {children}
     </LanguageContext.Provider>
   );

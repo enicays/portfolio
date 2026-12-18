@@ -1,26 +1,39 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import FloatingButtons from "@/components/FloatingButtons";
-import { siteData } from "@/data";
 import { LanguageProvider } from "@/context/LanguageContext";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+  variable: "--font-display",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-body",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: `${siteData.name} | ${siteData.title}`,
-  description: siteData.description,
+  title: "codillylab — Websites & Apps That Bring In Clients",
+  description:
+    "codillylab engineers high-converting websites, e-commerce stores, and custom web apps for Algerian SMBs and international SaaS teams.",
+  openGraph: {
+    title: "codillylab — Websites & Apps That Bring In Clients",
+    description:
+      "codillylab engineers high-converting websites, e-commerce stores, and custom web apps for Algerian SMBs and international SaaS teams.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -29,18 +42,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-white text-gray-900`}
-      >
-        <LanguageProvider>
-          <Navbar />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <FloatingButtons />
-          <Footer />
-        </LanguageProvider>
+    <html
+      lang="en"
+      dir="ltr"
+      className={`scroll-smooth ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="antialiased">
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
